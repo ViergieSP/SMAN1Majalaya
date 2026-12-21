@@ -34,4 +34,4 @@ interface ISetPassword {
   confirmPassword: string;
 }
 
-export { ILogin, SessionUser, ProfileData, IEditProfile, ISetPassword };
+export type { ILogin, SessionUser, ProfileData, IEditProfile, ISetPassword };

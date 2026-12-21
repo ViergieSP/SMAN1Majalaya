@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import * as z from "zod";
 
-export const formSetPasswordSchema = z
+const formSetPasswordSchema = z
   .object({
     oldPassword: z.string().min(1),
     password: z
