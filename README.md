@@ -1,5 +1,11 @@
 # BARAYA (Barang Aset Majalaya) — Sistem Penatausahaan Sarana Prasarana SMAN 1 Majalaya
 
+> **Catatan**  
+> Repository ini merupakan **fork** dari proyek asli [`RafyR27/SMAN1Majalaya`](https://github.com/RafyR27/SMAN1Majalaya) yang dibuat untuk keperluan **showcase / demo portofolio** agar aplikasi dapat diakses secara publik (karena versi asli hanya digunakan secara internal oleh pihak sekolah). Seluruh data inventaris dan transaksi yang ditampilkan pada live demo merupakan **data dummy**.
+>
+> **Live Demo:** [sman-1-majalaya.vercel.app](https://sman-1-majalaya.vercel.app)  
+> **Akun Demo:** admin@sekolah.sch.id | password123
+
 Aplikasi web untuk mengelola inventaris barang habis pakai, pencatatan transaksi barang masuk dan keluar, pelaporan mutasi bulanan, serta cetak kartu persediaan dan laporan resmi untuk **SMAN 1 Majalaya** (Kabupaten Karawang, Jawa Barat).
 
 ---
@@ -138,17 +144,12 @@ Buat file `.env` / `.env.local` pada root proyek dan sesuaikan variabel berikut:
 DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE"
 DIRECT_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE"
 
-# Konfigurasi Aplikasi & Better Auth
+# Base URL Axios
 NEXT_PUBLIC_BASE_URL="/api"
-BETTER_AUTH_URL="http://localhost:3000"
 
-# Opsional / Konfigurasi Tambahan (sesuai config/environment.ts & lib/google-drive.ts)
-GOOGLE_CLIENT_ID=""
-GOOGLE_CLIENT_SECRET=""
-RESEND_API_KEY=""
-GOOGLE_SERVICE_ACCOUNT_EMAIL=""
-GOOGLE_PRIVATE_KEY=""
-GOOGLE_DRIVE_FOLDER_ID=""
+# Better Auth
+BETTER_AUTH_SECRET="random-string-minimal-32-karakter"
+BETTER_AUTH_URL="http://localhost:3000"
 ```
 
 ### 4. Generate Prisma Client & Migrasi Database
@@ -156,7 +157,7 @@ Prisma client di-generate ke direktori `lib/generated/prisma` (sesuai `prisma/sc
 
 ```bash
 npx prisma generate
-npx prisma migrate dev
+npx prisma db push
 ```
 
 ### 5. Menjalankan Server Pengembangan
