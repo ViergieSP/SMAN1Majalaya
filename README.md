@@ -145,7 +145,7 @@ DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE"
 DIRECT_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE"
 
 # Base URL Axios
-NEXT_PUBLIC_BASE_URL="/api"
+NEXT_PUBLIC_BASE_URL="http://localhost:3000/api"
 
 # Better Auth
 BETTER_AUTH_SECRET="random-string-minimal-32-karakter"
